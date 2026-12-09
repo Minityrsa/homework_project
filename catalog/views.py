@@ -13,12 +13,6 @@ class ProductListView(ListView):
     context_object_name = 'products'
     paginate_by = 20
 
-    def get_queryset(self):
-        qs = super().get_queryset()
-        category_slug = self.request.GET.get('category')
-        if category_slug:
-            qs = qs.filter(category__slug=category_slug)
-        return qs
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
@@ -27,6 +21,21 @@ class ProductListView(ListView):
         if category_slug:
             ctx['current_category'] = get_object_or_404(Category, slug=category_slug)
         return ctx
+
+    def get_queryset(self):
+        queryset = super().get_queryset().filter(status='published')
+        
+        # Фильтр по категории
+        category_slug = self.request.GET.get('category')
+        if category_slug:
+            queryset = queryset.filter(category__slug=category_slug)
+            
+        # Поиск по названию
+        query = self.request.GET.get('q')
+        if query:
+            queryset = queryset.filter(name__icontains=query)
+            
+        return queryset
 
 
 class ProductByTagView(ListView):
@@ -37,6 +46,9 @@ class ProductByTagView(ListView):
     paginate_by = 20
 
     def get_queryset(self):
+        query = self.request.GET.get('q')
+        if query:
+            self.queryset = self.queryset.filter(name__icontains=query)
         self.tag = get_object_or_404(Tag, slug=self.kwargs['slug'])
         return Product.objects.filter(tags=self.tag)
 
