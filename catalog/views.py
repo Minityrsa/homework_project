@@ -11,7 +11,7 @@ class ProductListView(ListView):
     model = Product
     template_name = 'catalog/product_list.html'
     context_object_name = 'products'
-    paginate_by = 6
+    paginate_by = 20
 
     def get_queryset(self):
         qs = super().get_queryset()
@@ -34,7 +34,7 @@ class ProductByTagView(ListView):
     model = Product
     template_name = 'catalog/product_list.html'
     context_object_name = 'products'
-    paginate_by = 6
+    paginate_by = 20
 
     def get_queryset(self):
         self.tag = get_object_or_404(Tag, slug=self.kwargs['slug'])
