@@ -94,7 +94,12 @@
                 <button class="theme-toggle me-2" id="theme-toggle" title="Сменить тему">🌙</button>
 
                 <!-- Кнопка корзины -->
-                <a href="{% url 'cart_view' %}" class="btn cart-btn position-relative d-flex align-items-center gap-2 px-3 py-2">
+                
+                <form class="d-flex me-2" method="get" action="{% url 'product_list' %}">
+                    <input class="form-control form-control-sm me-2" type="search" name="q" placeholder="Поиск товаров..." value="{{ request.GET.q|default:'' }}" style="border-radius: 8px; min-width: 200px;">
+                    <button class="btn btn-outline-dark btn-sm" type="submit" style="border-radius: 8px;">Найти</button>
+                </form>
+<a href="{% url 'cart_view' %}" class="btn cart-btn position-relative d-flex align-items-center gap-2 px-3 py-2">
                     <span>🛒 Корзина</span>
                     <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-count">0</span>
                 </a>
@@ -159,10 +164,16 @@
                                 </div>
 
                                 <div class="mt-auto pt-2 border-top">
-                                    <button type="button" class="btn btn-accent w-100 mb-3 add-to-cart-btn"
-                                        data-id="{{ product.pk }}" data-name="{{ product.name }}" data-price="{{ product.price }}">
-                                        🛒 В корзину
-                                    </button>
+                                    {% if product.status == 'published' %}
+                                        <button type="button" class="btn btn-accent w-100 mb-3 add-to-cart-btn"
+                                            data-id="{{ product.pk }}" data-name="{{ product.name }}" data-price="{{ product.price }}">
+                                            🛒 В корзину
+                                        </button>
+                                    {% else %}
+                                        <button type="button" class="btn btn-secondary w-100 mb-3" disabled style="opacity: 0.7;">
+                                            ⏳ На модерации
+                                        </button>
+                                    {% endif %}
                                     
                                     <div class="d-flex gap-2 flex-wrap">
                                         {% if user.is_authenticated %}
