@@ -7,6 +7,7 @@ from catalog import views
 
 urlpatterns = [
     path('cart/', views.cart_view, name='cart_view'),
+    path('favorites/', views.favorites_view, name='favorites'),
     path('api/create-order/', views.create_order, name='create_order'),
     path('admin/', admin.site.urls),
 

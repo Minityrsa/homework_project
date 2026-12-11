@@ -167,3 +167,12 @@ def create_order(request):
         except Exception as e:
             return JsonResponse({'status': 'error', 'message': str(e)}, status=500)
     return JsonResponse({'status': 'error', 'message': 'Метод не разрешен'}, status=405)
+
+
+from django.contrib.auth.decorators import login_required
+
+@login_required
+def favorites_view(request):
+    """Страница избранных товаров текущего пользователя"""
+    products = request.user.favorite_products.all()
+    return render(request, 'catalog/favorites.html', {'products': products})

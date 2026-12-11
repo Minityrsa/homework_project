@@ -99,7 +99,8 @@
                     <input class="form-control form-control-sm me-2" type="search" name="q" placeholder="Поиск товаров..." value="{{ request.GET.q|default:'' }}" style="border-radius: 8px; min-width: 200px;">
                     <button class="btn btn-outline-dark btn-sm" type="submit" style="border-radius: 8px;">Найти</button>
                 </form>
-<a href="{% url 'cart_view' %}" class="btn cart-btn position-relative d-flex align-items-center gap-2 px-3 py-2">
+<a href="{% url 'favorites' %}" class="btn btn-custom-outline px-3 py-2">⭐ Избранное</a>
+                <a href="{% url 'cart_view' %}" class="btn cart-btn position-relative d-flex align-items-center gap-2 px-3 py-2">
                     <span>🛒 Корзина</span>
                     <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-count">0</span>
                 </a>
